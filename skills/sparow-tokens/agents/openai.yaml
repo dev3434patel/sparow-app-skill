@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sparow Tokens"
+  short_description: "One brand colour in, a complete theme out."
+  brand_color: "#283895"
+  default_prompt: "Use $sparow-tokens. Our colour is #0F766E. Make the theme."

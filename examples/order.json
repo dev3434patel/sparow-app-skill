@@ -1,0 +1,18 @@
+{
+  "shop": "Bean & Leaf",
+  "items": [
+    {
+      "name": "Flat white",
+      "price": 3.4,
+      "photo": "flat-white.jpg"
+    },
+    {
+      "name": "Almond croissant",
+      "price": 2.9,
+      "photo": "croissant.jpg"
+    }
+  ],
+  "total": 6.3,
+  "ready_at": "2026-12-30T09:40:00Z",
+  "note": "Oat milk please"
+}

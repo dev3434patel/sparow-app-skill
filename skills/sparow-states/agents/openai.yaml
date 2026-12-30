@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sparow States"
+  short_description: "Find the moments nobody drew, and break the screen on purpose."
+  brand_color: "#283895"
+  default_prompt: "Use $sparow-states. What did I forget on this screen?"

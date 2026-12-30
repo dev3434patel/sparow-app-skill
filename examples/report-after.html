@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Report a street problem · Brookvale Town Council</title>
+<style>
+:root{color-scheme:light dark;--bg:#F5F7F9;--surface:#fff;--line:#DBDEE3;--text:#16181C;--soft:#5A5D62;--edge:#7F8287;--brand:#1F4E8C;--on-brand:#fff;--brand-soft:#E5F0FF;--brand-text:#1F4E8C;--danger:#B8322D;--danger-soft:#FDEDEC;--road:#565B63;--mark:#FFC83D}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0F12;--surface:#181B1F;--line:#33363A;--text:#EDEFF1;--soft:#A8ABB0;--edge:#777B80;--brand:#2B63AB;--brand-soft:#182941;--brand-text:#86B1EC;--danger:#FF8A7F;--danger-soft:#33191A;--road:#8B919A}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:manipulation}
+[hidden]{display:none!important}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+header{background:var(--brand);color:var(--on-brand);padding:max(env(safe-area-inset-top),8px) 16px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+header .who{flex:1 1 96px;font-weight:600;font-size:.875rem;line-height:1.25rem}
+header a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;color:inherit;text-decoration:none;font-weight:600;font-size:.875rem;font-variant-numeric:tabular-nums}
+.lane{height:8px;background:var(--road) repeating-linear-gradient(90deg,transparent 0 12px,var(--mark) 12px 36px,transparent 36px 48px);background-color:var(--road)}
+main{flex:1;padding:16px 16px 24px}
+.step{font-size:.75rem;line-height:1rem;color:var(--soft);font-weight:600;margin:0}
+h1{font-size:1.5rem;line-height:2rem;margin:0 0 16px;outline:none}
+h2{font-size:1rem;margin:24px 0 8px}
+p{margin:0 0 8px}
+.hint{font-size:.875rem;line-height:1.25rem;color:var(--soft)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;padding:0;margin:0 0 8px}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.grid .choice{flex:1 1 calc(50% - 4px);min-width:min-content}
+.choice{position:relative;display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 8px 8px 12px;background:var(--surface);border:1px solid var(--edge);border-radius:8px;font-size:.875rem;line-height:1.25rem;font-weight:600}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.choice svg{flex:none;width:32px;height:32px;color:var(--soft)}
+.choice:has(input:checked){background:var(--brand-soft);border:2px solid var(--brand-text);padding:7px 7px 7px 11px}
+.choice:has(input:checked) svg{color:var(--brand-text)}
+.choice:has(input:checked)::after{content:"";position:absolute;right:8px;top:8px;width:5px;height:10px;border:solid var(--brand-text);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.choice:has(input:focus-visible),button:focus-visible,a:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid var(--brand-text);outline-offset:2px}
+.sev{display:grid;gap:8px}
+.sev .choice{min-height:72px;gap:16px;padding-right:32px}
+.sev .choice svg{width:72px;height:40px}
+.sev small{display:block;font-weight:400;color:var(--soft);font-size:.875rem}
+label.field{display:block;font-weight:600;font-size:.875rem;line-height:1.25rem;margin:16px 0 4px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:48px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:8px;padding:11px 12px}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--brand-text);outline-offset:0}
+[aria-invalid=true]{border:2px solid var(--danger)!important}
+.err{display:flex;gap:8px;color:var(--danger);font-size:.875rem;line-height:1.25rem;font-weight:600;margin:4px 0 8px}
+.err::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid;font-size:.75rem;line-height:16px;text-align:center}
+button,.file{font:inherit;font-weight:600;min-height:48px;border-radius:8px;cursor:pointer}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;background:var(--surface);border:1px solid var(--edge);color:var(--brand-text);text-align:center}
+.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);min-height:56px}
+.primary:disabled{opacity:.6}
+.btn:active,.choice:active,.link:active{transform:scale(.98)}
+.link{background:none;border:0;padding:0 8px;color:var(--brand-text);text-decoration:underline;min-width:48px}
+.btn svg{width:24px;height:24px;flex:none}
+.found{display:flex;gap:12px;align-items:center;background:var(--brand-soft);border-radius:8px;padding:8px 8px 8px 16px}
+.found div{flex:1;font-size:.875rem;line-height:1.25rem;min-width:0;overflow-wrap:anywhere}
+.found b{display:block;font-size:1rem;line-height:1.5rem}
+.file{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;background:var(--surface);border:1px dashed var(--edge);color:var(--brand-text);min-height:72px;padding:8px}
+.file svg{width:24px;height:24px}
+.file input{position:absolute;inset:0;opacity:0;width:100%}
+.thumb{display:flex;gap:16px;align-items:center}
+.thumb img{width:96px;height:72px;object-fit:cover;border-radius:8px}
+.alert{background:var(--danger-soft);border:2px solid var(--danger);border-radius:8px;padding:12px 16px;margin-top:8px;font-size:.875rem;line-height:1.25rem}
+.alert a{display:flex;align-items:center;min-height:48px;color:var(--danger);font-weight:600;font-size:1rem}
+dl{margin:0;background:var(--surface);border-radius:16px;padding:4px 8px 4px 16px;box-shadow:0 1px 3px rgba(16,20,30,.08)}
+.row{display:flex;align-items:center;gap:8px;min-height:64px;border-top:1px solid var(--line)}
+.row:first-child{border:0}
+.row div{flex:1;min-width:0;padding:8px 0}
+dt{font-size:.75rem;line-height:1rem;color:var(--soft)}
+dd{margin:0;font-size:.875rem;line-height:1.25rem;font-weight:600;overflow-wrap:anywhere}
+.row img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+summary{min-height:48px;display:flex;align-items:center;color:var(--brand-text);text-decoration:underline;font-weight:600;font-size:.875rem;cursor:pointer}
+footer{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px max(env(safe-area-inset-bottom),8px)}
+footer .agree{text-align:center;margin:0 0 8px}
+footer .nav{display:flex;gap:8px}
+footer .back{width:auto;flex:none;min-height:56px}
+.saved{margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;line-height:1rem;color:var(--soft);min-height:48px}
+.saved .link{font-size:.875rem;white-space:nowrap}
+.result h1{margin-top:8px}
+.ref{font-size:1.5rem;font-weight:700;line-height:2rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stack{display:grid;gap:8px;margin-top:24px}
+a.btn{min-height:56px;text-decoration:none;border-radius:8px;font-weight:600}
+@media (max-height:500px),(max-width:240px){footer{position:static}}
+@media (prefers-reduced-motion:no-preference){.btn,.choice{transition:transform 120ms}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="who">Brookvale<br>Town Council</div>
+  <a href="tel:01632960400" aria-label="Emergency? Call 01632 960400">Emergency? 01632 960400</a>
+</header>
+<div class="lane" aria-hidden="true"></div>
+
+<main>
+<noscript><p>This form needs JavaScript. To report a problem, call 01632 960400.</p></noscript>
+<form id="form" novalidate>
+
+<section data-step="1">
+  <p class="step">Step 1 of 3</p>
+  <h1 tabindex="-1">Report a street problem</h1>
+  <fieldset id="f-cat" aria-describedby="e-cat">
+    <legend>What is it?</legend>
+    <div class="grid" id="cats"></div>
+  </fieldset>
+  <p class="err" id="e-cat" hidden></p>
+
+  <h2 id="where">Where is it?</h2>
+  <div id="geoFound" class="found" hidden><div><b>Location added</b><span id="geoText"></span></div><button type="button" class="link" id="geoClear">Remove</button></div>
+  <button type="button" class="btn" id="geoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span>Use where I am now</span></button>
+  <p class="hint" id="geoMsg" role="status" hidden></p>
+  <label class="field" for="place" id="placeLabel">Or type the street and a landmark</label>
+  <input type="text" id="place" autocomplete="off" placeholder="e.g. Mill Lane, by the bus stop" aria-describedby="e-place">
+  <p class="err" id="e-place" hidden></p>
+</section>
+
+<section data-step="2" hidden>
+  <p class="step">Step 2 of 3</p>
+  <h1 tabindex="-1">How bad is it?</h1>
+  <fieldset id="f-sev" aria-describedby="e-sev">
+    <legend class="hint">Pick the closest one.</legend>
+    <div class="sev" id="sevs"></div>
+  </fieldset>
+  <p class="err" id="e-sev" hidden></p>
+  <div class="alert" id="danger" hidden role="status"><b>If someone could be hurt right now, phone us.</b> Don't rely on this form.<a href="tel:01632960400">Call 01632 960400</a></div>
+
+  <h2>Photo <span class="hint">(optional)</span></h2>
+  <label class="file" id="fileBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take or choose a photo</span><input type="file" id="photo" accept="image/*"></label>
+  <div class="thumb" id="thumb" hidden><img id="thumbImg" alt="Your photo of the problem"><button type="button" class="link" id="photoRemove">Remove photo</button></div>
+  <p class="hint" id="photoNote">Only if you can do it safely, from the pavement.</p>
+  <p class="err" id="e-photo" hidden></p>
+
+  <label class="field" for="desc">Anything else? (optional)</label>
+  <textarea id="desc" rows="3" maxlength="1000" placeholder="e.g. Cyclists swerve into traffic to miss it"></textarea>
+</section>
+
+<section data-step="3" hidden>
+  <p class="step">Step 3 of 3</p>
+  <h1 tabindex="-1">Check and send</h1>
+  <dl id="summary"></dl>
+
+  <h2>Want to hear back?</h2>
+  <p class="hint">Optional. We only need these to contact you about this report.</p>
+  <label class="field" for="name">Your name</label>
+  <input type="text" id="name" autocomplete="name">
+  <label class="field" for="email">Email</label>
+  <input type="email" id="email" autocomplete="email" inputmode="email" aria-describedby="e-email">
+  <p class="err" id="e-email" hidden></p>
+  <label class="field" for="tel">Phone</label>
+  <input type="tel" id="tel" autocomplete="tel" aria-describedby="e-tel">
+  <p class="err" id="e-tel" hidden></p>
+
+  <details id="postal">
+    <summary>Add title and home address (optional)</summary>
+    <label class="field" for="title">Title</label>
+    <select id="title" autocomplete="honorific-prefix"><option value="">None</option><option>Mr</option><option>Mrs</option><option>Other</option></select>
+    <label class="field" for="address">Home address</label>
+    <textarea id="address" rows="2" autocomplete="street-address"></textarea>
+  </details>
+
+  <details>
+    <summary>Terms and liability</summary>
+    <p class="hint">The Council accepts no liability for any delay.</p>
+    <p class="hint" id="termsMore">Ask the council for a copy of the full Terms (14 pages).</p>
+  </details>
+</section>
+</form>
+<div class="saved" id="savedRow"><span id="savedText">What you fill in is kept on this phone.</span><button type="button" class="link" id="reset">Start again</button></div>
+
+<section class="result" id="result" hidden aria-live="polite"></section>
+</main>
+
+<footer id="footer">
+  <p class="hint agree" id="agree" hidden>By sending this report you accept the Terms.</p>
+  <div class="nav">
+    <button type="button" class="btn back" id="back" hidden>Back</button>
+    <button type="submit" form="form" class="btn primary" id="next">Next: how bad is it?</button>
+  </div>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ---- Connect these before going live ---- */
+const ENDPOINT = "";   // POST multipart/form-data, answers {"reference":"..."}
+const TERMS_URL = "";  // address of the 14-page Terms
+
+const $ = id => document.getElementById(id);
+const icon = d => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CATS = [
+  ["HW-01","Pothole or road", icon('<path d="M3 27 10 5h12l7 22"/><path d="M16 6v3"/><path d="M10 20c1-4 4-2 6-4s7 0 6 4-4 4-7 4-5-1-5-4z"/>')],
+  ["HW-02","Pavement", icon('<path d="M4 9h24v16H4zM4 17h24M13 9v8M20 17v8"/><path d="m20 9-3 4 3 1-2 3"/>')],
+  ["SL-01","Street light", icon('<path d="M9 29V8a4 4 0 0 1 4-4h6"/><path d="M19 4h5l3 5H17zM22 14v3M16 13l-2 2M28 13l2 2M5 29h8"/>')],
+  ["DR-04","Blocked drain", icon('<rect x="5" y="8" width="22" height="16" rx="2"/><path d="M11 12v8M16 12v8M21 12v8"/>')],
+  ["EN-07","Dumped rubbish", icon('<path d="M3 27h26M5 27c0-5 2-8 6-8s5 3 5 8M16 27c0-7 2-11 6-11s5 5 5 11"/><path d="m10 19-2-4M11 19l3-4M22 16v-4h-4"/>')]
+];
+/* road seen from the side: the deeper the dip, the worse */
+const hole = (w,d) => `<svg viewBox="0 0 72 40" aria-hidden="true"><path d="M0 10H${36-w/2}C${36-w/3} 10 ${36-w/3} ${10+d} 36 ${10+d}S${36+w/3} 10 ${36+w/2} 10H72V38H0Z" fill="var(--road)"/><path d="M0 10H${36-w/2}M${36+w/2} 10H72" stroke="var(--mark)" stroke-width="3"/></svg>`;
+const marks = n => `<svg viewBox="0 0 72 40" aria-hidden="true">${[0,1,2].map(i=>`<rect x="${14+i*16}" y="${24-i*9}" width="12" height="${12+i*9}" rx="2" fill="${i<n?'var(--road)':'var(--line)'}"/>`).join("")}</svg>`;
+const SEV = [
+  {v:3, name:"Minor", road:"Shallow, smaller than a dinner plate", other:"A nuisance, but nobody is at risk"},
+  {v:6, name:"Bad", road:"Could damage a wheel or trip someone", other:"Could cause damage or an injury soon"},
+  {v:9, name:"Dangerous", road:"Deep or wide, people swerve or could fall", other:"Someone could be hurt now"}
+];
+const KEY = "brookvale-report";
+const blank = () => ({step:1,cat:"",geo:null,place:"",sev:0,desc:"",photo:"",name:"",email:"",tel:"",title:"",address:""});
+let S = blank(), undoCopy = null, sending = false;
+const q = new URLSearchParams(location.search), demo = q.has("state") || q.has("step");
+if (!demo) try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+
+function save(){
+  if (demo) return;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); $("savedText").textContent = "What you fill in is kept on this phone."; }
+  catch(e) { $("savedText").textContent = "Keep this page open until you've sent it."; }
+}
+const isRoad = () => !S.cat || S.cat === "HW-01" || S.cat === "HW-02";
+const catName = () => (CATS.find(c=>c[0]===S.cat)||[,""])[1];
+const sev = () => SEV.find(s=>s.v===S.sev);
+
+$("cats").innerHTML = CATS.map(([c,n,i]) => `<label class="choice"><input type="radio" name="cat" value="${c}">${i}<span>${n}</span></label>`).join("");
+function drawSev(){
+  $("sevs").innerHTML = SEV.map((s,i) => `<label class="choice"><input type="radio" name="sev" value="${s.v}" ${S.sev===s.v?"checked":""}>${S.cat==="HW-01" ? hole([20,36,56][i],[7,15,25][i]) : marks(i+1)}<span>${s.name}<small>${isRoad()?s.road:s.other}</small></span></label>`).join("");
+}
+function paintGeo(){
+  $("geoFound").hidden = !S.geo; $("geoBtn").hidden = !!S.geo;
+  if (S.geo) $("geoText").textContent = `Accurate to about ${S.geo.acc} m` + (S.geo.acc > 30 ? ". Add the street below to help us find it." : "");
+  $("placeLabel").textContent = S.geo ? "Street or landmark (optional)" : "Or type the street and a landmark";
+}
+function paintPhoto(){
+  $("fileBox").hidden = !!S.photo; $("thumb").hidden = !S.photo; $("photoNote").hidden = !!S.photo;
+  if (S.photo) $("thumbImg").src = S.photo;
+}
+function paintSummary(){
+  const rows = [
+    ["Problem", catName(), 1],
+    ["Where", [S.place.trim(), S.geo ? `Your phone's location (about ${S.geo.acc} m)` : ""].filter(Boolean).join(" · "), 1],
+    ["How bad", sev() ? sev().name : "", 2],
+    ["Photo and notes", [S.photo ? "1 photo" : "No photo", S.desc.trim()].filter(Boolean).join(" · "), 2]
+  ];
+  $("summary").innerHTML = "";
+  rows.forEach(([t,v,step]) => {
+    const r = document.createElement("div"); r.className = "row";
+    r.innerHTML = `<div><dt>${t}</dt><dd></dd></div><button type="button" class="link" aria-label="Change ${t.toLowerCase()}">Change</button>`;
+    r.querySelector("dd").textContent = v;
+    if (S.photo && t.startsWith("Photo")) { const i = new Image(); i.src = S.photo; i.alt = ""; r.prepend(i); }
+    r.querySelector("button").onclick = () => go(step);
+    $("summary").append(r);
+  });
+}
+function fill(){
+  document.querySelectorAll("[name=cat]").forEach(r => r.checked = r.value === S.cat);
+  ["place","desc","name","email","tel","title","address"].forEach(k => $(k).value = S[k]);
+  $("postal").open = !!(S.title || S.address);
+  drawSev(); paintGeo(); paintPhoto(); $("danger").hidden = S.sev !== 9;
+}
+function show(n, focus){
+  S.step = n;
+  document.querySelectorAll("[data-step]").forEach(s => s.hidden = +s.dataset.step !== n);
+  $("form").hidden = false; $("result").hidden = true; $("footer").hidden = false; $("savedRow").hidden = false;
+  $("back").hidden = n === 1; $("agree").hidden = n !== 3;
+  $("next").textContent = ["Next: how bad is it?","Next: check and send","Send report"][n-1];
+  if (n === 2) drawSev();
+  if (n === 3) paintSummary();
+  save();
+  if (focus) { scrollTo(0,0); document.querySelector(`[data-step="${n}"] h1`).focus({preventScroll:true}); }
+}
+/* the phone's own Back button moves one step, it never loses the form */
+function go(n){ show(n, true); track(n); }
+/* keep one history entry per step, so the phone's Back and ours always agree */
+function track(n){
+  const at = history.state ? history.state.step : 1;
+  if (n < at) history.go(n - at);
+  for (let i = at + 1; i <= n; i++) history.pushState({step:i}, "");
+}
+addEventListener("popstate", e => {
+  const n = e.state ? e.state.step : 1;
+  if ($("result").hidden) { if (n !== S.step) show(n, true); }
+  else if ($("result").dataset.kind !== "sent") show(n, true);
+});
+
+function err(key, msg, el){
+  const p = $("e-"+key); p.textContent = msg || ""; p.hidden = !msg;
+  if (el) el.setAttribute("aria-invalid", !!msg);
+  return msg ? (el || p) : null;
+}
+function check(n){
+  let bad = [];
+  if (n === 1) {
+    bad.push(err("cat", S.cat ? "" : "Choose what the problem is") && document.querySelector("[name=cat]"));
+    bad.push(err("place", S.geo || S.place.trim().length >= 2 ? "" : "Add where it is: use your location or type a street", $("place")));
+  }
+  if (n === 2) bad.push(err("sev", S.sev ? "" : "Choose how bad it is") && document.querySelector("[name=sev]"));
+  if (n === 3) {
+    bad.push(err("email", !S.email.trim() || /^\S+@\S+\.\S+$/.test(S.email.trim()) ? "" : "Check the email, like name@example.org", $("email")));
+    bad.push(err("tel", !S.tel.trim() || S.tel.replace(/\D/g,"").length >= 10 ? "" : "Enter the full number with its area code", $("tel")));
+  }
+  bad = bad.filter(Boolean);
+  if (bad[0]) { bad[0].focus(); bad[0].scrollIntoView({block:"center"}); }
+  return !bad.length;
+}
+
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.name === "cat") { S.cat = t.value; err("cat",""); }
+  else if (t.name === "sev") { S.sev = +t.value; err("sev",""); $("danger").hidden = S.sev !== 9; }
+  else if (t.id in S && t.type !== "file") { S[t.id] = t.value; if ($("e-"+t.id)) err(t.id,"",t); }
+  else return;
+  save();
+});
+
+$("geoBtn").onclick = () => {
+  const msg = $("geoMsg"), label = $("geoBtn").querySelector("span");
+  const fail = m => { msg.textContent = m; msg.hidden = false; label.textContent = "Try my location again"; $("geoBtn").disabled = false; };
+  if (!navigator.geolocation) return fail("This phone can't share its location here. Type the street below.");
+  label.textContent = "Finding you…"; $("geoBtn").disabled = true; msg.hidden = true;
+  navigator.geolocation.getCurrentPosition(p => {
+    S.geo = {lat:p.coords.latitude.toFixed(5), lon:p.coords.longitude.toFixed(5), acc:Math.round(p.coords.accuracy)};
+    $("geoBtn").disabled = false; label.textContent = "Use where I am now";
+    err("place","",$("place")); paintGeo(); save();
+  }, e => fail(e.code === 1 ? "Location is switched off for this page. Type the street below, or allow location in your browser settings." : "We couldn't find you. Type the street below."),
+  {enableHighAccuracy:true, timeout:10000});
+};
+$("geoClear").onclick = () => { S.geo = null; paintGeo(); save(); };
+
+/* any photo from the camera is shrunk on the phone; redrawing also drops hidden camera data */
+$("photo").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = img.width*k; c.height = img.height*k; c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    S.photo = c.toDataURL("image/jpeg", .8); URL.revokeObjectURL(url); err("photo",""); paintPhoto(); save();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); err("photo","That file isn't a photo we can open. Try another one."); };
+  img.src = url; e.target.value = "";
+};
+$("photoRemove").onclick = () => { S.photo = ""; paintPhoto(); save(); };
+
+$("back").onclick = () => go(S.step - 1);
+$("reset").onclick = () => {
+  if (undoCopy) { S = undoCopy; undoCopy = null; $("reset").textContent = "Start again"; fill(); go(S.step); save(); return; }
+  undoCopy = S; S = blank(); fill(); go(1);
+  document.querySelectorAll(".err").forEach(p => p.hidden = true);
+  document.querySelectorAll("[aria-invalid]").forEach(p => p.removeAttribute("aria-invalid"));
+  $("savedText").textContent = "Cleared."; $("reset").textContent = "Undo";
+};
+document.addEventListener("input", () => { if (undoCopy) { undoCopy = null; $("reset").textContent = "Start again"; } });
+
+function result(kind, ref){
+  const what = `${catName() || "Problem"}${S.place.trim() ? ", " + S.place.trim() : ""}`;
+  const r = $("result");
+  if (kind === "sent") {
+    r.innerHTML = `<p class="step">Report sent</p><h1 tabindex="-1">Thank you. We've got it.</h1><p class="what"></p><p class="hint">Your reference. Take a screenshot or write it down.</p><p class="ref"></p><p class="hint">If it gets worse or becomes dangerous, call 01632 960400 and give this reference.</p><div class="stack"><button type="button" class="btn" id="again">Report another problem</button></div>`;
+    r.querySelector(".ref").textContent = ref;
+  } else {
+    const offline = kind === "offline";
+    r.innerHTML = `<p class="step">Not sent yet</p><h1 tabindex="-1">${offline ? "You're offline" : "Your report didn't send"}</h1><p class="what"></p><p>${offline ? "Keep this page open and try again when you have signal." : "We couldn't reach the council's system. What you filled in is still here."}</p><div class="stack"><button type="button" class="btn primary" id="retry">Try again</button><a class="btn" href="tel:01632960400">Call 01632 960400 instead</a><button type="button" class="link" id="edit">Back to my report</button></div>`;
+  }
+  r.querySelector(".what").textContent = what;
+  $("form").hidden = true; $("footer").hidden = true; $("savedRow").hidden = true; r.hidden = false; r.dataset.kind = kind; scrollTo(0,0); r.querySelector("h1").focus({preventScroll:true});
+  if ($("retry")) { $("retry").onclick = () => { $("retry").disabled = true; $("retry").textContent = "Sending…"; setTimeout(send, 600); }; $("edit").onclick = () => show(3,true); }
+  if ($("again")) $("again").onclick = () => { const {name,email,tel,title,address} = S; S = {...blank(), name, email, tel, title, address}; fill(); go(1); };
+}
+async function send(){
+  if (sending) return;
+  if (!navigator.onLine) return result("offline");
+  if (!ENDPOINT) return result("failed");
+  sending = true; $("next").disabled = true; $("next").textContent = "Sending…";
+  if ($("retry")) { $("retry").disabled = true; $("retry").textContent = "Sending…"; }
+  try {
+    const d = new FormData();
+    d.append("category", S.cat); d.append("severity", S.sev);
+    d.append("location", [S.place.trim(), S.geo ? `${S.geo.lat},${S.geo.lon} (±${S.geo.acc}m)` : ""].filter(Boolean).join(" | "));
+    ["desc","name","email","tel","title","address"].forEach(k => d.append(k, S[k].trim()));
+    if (S.photo) d.append("photo", await (await fetch(S.photo)).blob(), "photo.jpg");
+    const res = await fetch(ENDPOINT, {method:"POST", body:d, signal:AbortSignal.timeout(30000)});
+    if (!res.ok) throw new Error(res.status);
+    const {reference} = await res.json();
+    if (!reference) throw new Error("no reference");
+    result("sent", reference);
+    try { localStorage.removeItem(KEY); } catch(e) {}
+  } catch(e) { result("failed"); }
+  finally { sending = false; $("next").disabled = false; }
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  if (!check(S.step)) return;
+  if (S.step < 3) return go(S.step + 1);
+  for (const n of [1,2]) if (!check(n)) { go(n); check(n); return; }
+  send();
+};
+
+if (TERMS_URL) { const a = document.createElement("a"); a.href = TERMS_URL; a.textContent = "Read the full Terms (14 pages)"; a.style.cssText = "display:flex;align-items:center;min-height:48px;color:var(--brand-text)"; $("termsMore").replaceWith(a); }
+
+/* previews for testing: ?step=2  ?state=filled|errors|sent|offline|failed */
+if (demo) {
+  const state = q.get("state"), n = +q.get("step") || 1;
+  if (state !== "errors" && (q.has("step") || state)) Object.assign(S, {cat:"HW-01", place:"Mill Lane, outside the library", sev:n>2||state?6:0, geo:{lat:"0",lon:"0",acc:8}});
+  fill(); show(Math.min(3, Math.max(1,n)));
+  if (state === "errors") check(S.step);
+  if (state === "sent") result("sent","EXAMPLE-0000");
+  if (state === "offline" || state === "failed") result(state);
+} else {
+  fill(); const n = S.step; history.replaceState({step:1},""); S.step = 1;
+  for (let i = 2; i <= n; i++) history.pushState({step:i},""); show(n);
+}
+</script>
+</body>
+</html>

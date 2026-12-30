@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sparow Screen"
+  short_description: "Design one excellent screen, or repair an ugly one."
+  brand_color: "#283895"
+  default_prompt: "Use $sparow-screen. My checkout looks cheap. Make it premium."

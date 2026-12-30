@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sparow Studio"
+  short_description: "A small design team for a screen that matters."
+  brand_color: "#283895"
+  default_prompt: "Use $sparow-studio. Give this onboarding to the design team."
