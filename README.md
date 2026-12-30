@@ -96,10 +96,7 @@ python3 skills/sparow-eye/scripts/eye.py web examples/report-before.html --out e
 ```
 
 ```text
-light: 28 pairs calculated, lowest for words 4.63:1
-dark: 28 pairs calculated, lowest for words 5.38:1
-Contrast: every pair passes
-Written to design: tokens.json, tokens.css (also Tailwind 4), Theme.swift, Theme.kt, theme.dart, theme.ts
+
 ```
 
 ## Good to know
