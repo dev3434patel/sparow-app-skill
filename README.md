@@ -1,6 +1,7 @@
-<p align="center"><img src="docs/images/hero.png" alt="Sparow App Skill. Five skills for better app screens. Works with ChatGPT, Google Antigravity and Claude." width="100%"></p>
+<p align="center"><img src="docs/images/hero.webp" alt="Sparow App Skill. App screens people want to touch. Works with ChatGPT, Google Antigravity and Claude." width="100%"></p>
 
 <p align="center">
+<a href="#before-and-after"><b>Before and after</b></a> ·
 <a href="docs/setup.md"><b>Setup</b></a> ·
 <a href="#which-one-do-i-need"><b>Which one?</b></a> ·
 <a href="#the-skills"><b>The skills</b></a> ·
@@ -15,9 +16,25 @@ Five skills for people who build apps with AI and want screens that look decided
 
 Most weak screens do not lack effects. They have six things that shout. These skills decide first what a person must see, build it with real content, break it on purpose, and then **measure the finished screen**.
 
-<img src="docs/images/before-after.png" alt="Before and after: a crowded council form becomes three clear steps, and a greenhouse screen gets a dark mode with the same layout." width="100%">
+## Before and after
 
-<sub>Screens from the tests, made by an AI that used these skills. The businesses are invented. Open the [old form](examples/report-before.html) and the [new one](examples/report-after.html) yourself.</sub>
+<img src="docs/images/pair-cake.webp" alt="Birthday cake order, before and after: the cake fills the first look, sizes and prices stand in one row." width="100%">
+
+<p align="center"><sub>Birthday cake order: <a href="examples/first/cake.html">before</a> · <a href="examples/premium/cake.html">after</a></sub></p>
+
+<img src="docs/images/pair-greenhouse.webp" alt="Greenhouse at night, before and after: one large temperature, three calm values, one main action." width="100%">
+
+<p align="center"><sub>Greenhouse at night: <a href="examples/first/greenhouse.html">before</a> · <a href="examples/premium/greenhouse.html">after</a></sub></p>
+
+<img src="docs/images/pair-walk.webp" alt="Dog walk, live, before and after: a park with the route and the dog, and the minutes until home." width="100%">
+
+<p align="center"><sub>Dog walk, live: <a href="examples/first/walk.html">before</a> · <a href="examples/premium/walk.html">after</a></sub></p>
+
+<img src="docs/images/pair-report.webp" alt="Report a street problem, before and after: three steps of a form become one screen with a pin on the street." width="100%">
+
+<p align="center"><sub>Report a street problem: <a href="examples/first/report.html">before</a> · <a href="examples/premium/report.html">after</a></sub></p>
+
+**What you see.** "Before" is the first screen an AI made with these skills in the tests. "After" is a second design round with the same five rules and 3D artwork of its own, made in Blender. The businesses are invented, and the test numbers below belong to the first screens only. To try a screen, download the repository and open its page in a browser.
 
 ## Get started
 
@@ -92,7 +109,7 @@ python3 skills/sparow-tokens/scripts/tokens.py make --brand "#0F766E" --out desi
 python3 skills/sparow-states/scripts/states.py data examples/order.json --out hard-data
 
 # measure a page (needs Node.js with Playwright)
-python3 skills/sparow-eye/scripts/eye.py web examples/report-before.html --out eye
+python3 skills/sparow-eye/scripts/eye.py web examples/old-form.html --out eye
 ```
 
 ```text
@@ -127,7 +144,7 @@ The skilled screens also got the second look by a fresh agent that the skills as
 python3 -m unittest discover -s tests
 ```
 
-Did a screen come out badly? [Open an issue](https://github.com/dev3434patel/sparow-app-skill/issues) with the request and a picture. Leave private details out.
+Did a screen come out badly? [Open an issue](https://github.com/dev3434patel/sparow-app-skill/issues) with the request and a picture. Leave private details out. Want to change something yourself? Read [how to contribute](CONTRIBUTING.md).
 
 ## More from Sparow
 

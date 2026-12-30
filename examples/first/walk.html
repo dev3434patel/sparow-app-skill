@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Lead &amp; Wag · Biscuit's walk</title>
+<style>
+:root{--brand:#1f5c46;--on-brand:#fff;--bg:#fffdf8;--ink:#18231e;--soft:#55625b;--line:#848d86;--tint:#f0ede4;--route:#c4501b;--shadow:0 -4px 24px rgb(20 40 30/.10);
+--land:#e9e6da;--block:#dcd8ca;--road:#fbfaf5;--park:#c5dcb4;--tree:#a7c794;--water:#a9d3df;--path:#eef2dc;--mapink:#4c574f}
+@media (prefers-color-scheme:dark){:root{--brand:#8fd6b4;--on-brand:#0b2419;--bg:#17201c;--ink:#f1f4f0;--soft:#aebbb3;--line:#758279;--tint:#232f29;--route:#ff9a5c;--shadow:0 -4px 24px rgb(0 0 0/.4);
+--land:#111814;--block:#19221d;--road:#2b362f;--park:#1d3426;--tree:#2a4a35;--water:#1c3d49;--path:#33483a;--mapink:#b3bfb6}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font:400 1rem/1.5 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Roboto,sans-serif;background:var(--land);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+button,input,a{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:active,a.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font-size:1.5rem;line-height:1.25;font-weight:600}
+h2{font-size:1rem;font-weight:600}
+.s{font-size:.875rem;line-height:1.4;color:var(--soft)}
+.t{font-size:.75rem;line-height:1.35;color:var(--soft)}
+#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#map text{font:600 12px ui-rounded,system-ui,sans-serif;fill:var(--mapink);color:var(--mapink)}
+.pin{cursor:pointer;transition:opacity .2s}
+.pin.dim{opacity:.25}
+.glass{background:rgb(16 30 23/.78);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255/.18)}
+.top{position:fixed;left:16px;right:16px;top:max(env(safe-area-inset-top),52px);display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
+.top>*{pointer-events:auto}
+.round{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;flex:none}
+#status{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px;border-radius:24px;font-size:.875rem;font-weight:600;line-height:1.3}
+#dot{width:8px;height:8px;border-radius:4px;background:#6ee7a0;flex:none}
+#status.off #dot{background:none;border:2px solid #ffc466;width:10px;height:10px;border-radius:5px}
+#recentre{position:fixed;right:16px;bottom:calc(var(--sheet,400px) + 16px)}
+#callout{position:fixed;left:16px;right:16px;top:calc(max(env(safe-area-inset-top),52px) + 56px);min-height:48px;border-radius:16px;padding:8px 16px;font-size:.875rem;line-height:1.4}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:min(calc(100% - 112px),max(300px,calc(100% - 270px)));display:flex;flex-direction:column;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:var(--shadow);max-width:560px;margin:0 auto}
+#grab{height:24px;width:100%;flex:none;display:grid;place-items:center;position:relative}
+#grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--line)}
+#grab::after{content:"";position:absolute;inset:-16px 35% -10px}
+#mid{overflow-y:auto;padding:0 16px 8px;min-height:0;flex:0 1 auto;overscroll-behavior:contain}
+.headrow{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+#bar{height:8px;border-radius:4px;background:var(--tint);margin:8px 0 4px;overflow:hidden}
+#fill{height:100%;border-radius:4px;background:var(--brand)}
+.loghead{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}.ends span{white-space:nowrap}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:8px;margin-top:16px}
+.tally button{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 8px;border-radius:16px;background:var(--tint);text-align:left;line-height:1.25;border:2px solid transparent}
+.tally button[aria-pressed=true]{border-color:var(--brand)}
+.tally b{display:block;font-weight:600;white-space:nowrap}
+.tally span span{display:block}
+.photos{display:flex;gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.photos button{flex:0 0 calc((100% - 56px - 24px)/3);height:80px;border-radius:12px;overflow:hidden;position:relative;background:var(--tint)}
+.photos svg.ph{width:100%;height:100%;display:block}
+.photos em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:.75rem;line-height:1;padding:4px;border-radius:6px;background:rgb(10 20 15/.8);color:#fff}
+.photos button.all{flex:0 0 56px;display:grid;place-content:center;justify-items:center;font-size:.75rem;line-height:1.3;font-weight:600}
+.empty{margin-top:16px;min-height:80px;border-radius:12px;background:var(--tint);display:flex;align-items:center;gap:16px;padding:16px}
+#log{list-style:none;margin-top:16px}
+#log button[data-r]{display:flex;padding:8px 0;gap:16px;align-items:center;width:100%;min-height:56px;text-align:left;line-height:1.35}
+#log time{width:4.5rem;flex:none}
+#walker{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px max(env(safe-area-inset-bottom),34px);border-top:1px solid color-mix(in srgb,var(--line) 35%,transparent)}
+#walker .who{flex:1 1 8.5em;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;min-height:48px;line-height:1.3}
+.who b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who>span:last-child{min-width:0}
+.face{width:48px;height:48px;flex:none}
+.btn{min-height:48px;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
+#walker .btn.main{flex-grow:0.001}
+.btn.main{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.icon{width:48px;padding:0}
+dialog{border:0;background:var(--bg);color:var(--ink);width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:16px 16px max(env(safe-area-inset-bottom),34px);max-height:calc(100% - 52px);overflow-y:auto}
+dialog::backdrop{background:rgb(5 12 9/.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.stack{display:grid;gap:8px;margin-top:16px}
+#thread{display:grid;gap:8px;margin:8px 0 16px}
+.msg{padding:8px 16px;border-radius:16px;background:var(--tint);max-width:85%;justify-self:start}
+.msg.me{justify-self:end;background:var(--brand);color:var(--on-brand)}
+.msg small{display:block;font-size:.75rem}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.quick button{min-height:48px;padding:4px 16px;border-radius:24px;border:1px solid var(--line);font-size:.875rem}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+#big{width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+#big svg{width:100%;height:100%;display:block}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.btn:disabled{opacity:.4}
+@media (prefers-reduced-transparency:reduce){.glass{background:#10261c;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:389px){#walker{padding-left:12px;padding-right:12px}#walker .who{flex-basis:6em}#walker .face{width:40px;height:40px}#walker .btn.main{padding:8px 12px}}
+@media (max-width:365px){#walker .face{display:none}}
+@media (max-width:359px){#walker .who{flex-basis:6em}.tally button{flex-direction:column;justify-content:center;gap:0;text-align:center}#walker{flex-wrap:wrap}#walker .face{display:none}#walker .btn.main{padding:8px}}
+@media (max-height:700px){#sheet{max-height:min(calc(100% - 112px),max(328px,calc(100% - 270px)))}.tally{margin-top:8px}.tally button{min-height:48px}.photos,.empty{margin-top:8px}.photos button{height:56px}.empty{min-height:56px;padding:8px 16px}.photos button.all span{line-height:1}#walker{padding-top:8px;padding-bottom:max(env(safe-area-inset-bottom),16px)}}
+@media (max-height:700px) and (max-width:359px){.tally button{flex-direction:row}.tally svg{display:none}}
+@media (max-height:500px){#sheet{left:auto;width:min(360px,60%);max-height:100%;margin:0}#recentre{bottom:16px;right:auto;left:16px}#callout{right:calc(min(360px,60%) + 16px);top:calc(max(env(safe-area-inset-top),16px) + 56px)}.top{right:calc(min(360px,60%) + 16px);top:max(env(safe-area-inset-top),16px)}#walker{padding-bottom:16px;gap:8px;flex-wrap:nowrap}#walker .who{flex-basis:0}#walker .btn.main{padding:8px 16px}#walker .face{display:none}.tally button{flex-direction:column;justify-content:center;gap:0;text-align:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v12H10l-5 4v-4H4z"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a12 12 0 005 5L15 13l5 2v4c0 1-1 2-2 2C10 20 4 14 3 6c0-1 1-2 2-2z"/></symbol>
+<symbol id="i-pee" viewBox="0 0 24 24"><path d="M12 3c3.500 4.500 6 7.500 6 11a6 6 0 01-12 0c0-3.500 2.500-6.500 6-11z"/></symbol>
+<symbol id="i-poo" viewBox="0 0 24 24"><path d="M12 3c3 2 2 4 1 5 3 0 4 2.500 3 4.500 3 .500 4 2.500 3.500 4.500-.500 2-2 3-4 3h-7c-2 0-3.500-1-4-3s.500-4 3.500-4.500C7 10.500 8 8 11 8c1.500-1 2-3 1-5z"/></symbol>
+<symbol id="i-water" viewBox="0 0 24 24"><path d="M3 11h18l-2 8H5z"/><path d="M7 7c1.500-1.500 3-1.500 5 0s3.500 1.500 5 0"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></symbol>
+</svg>
+
+<svg id="map" role="group" aria-label="Map of Biscuit's walk"></svg>
+
+<div class="top">
+  <button class="round glass" id="back" aria-label="Back to home"><svg class="i"><use href="#i-back"/></svg></button>
+  <div id="status" class="glass" role="status"><span id="dot"></span><span id="stext">Live</span></div>
+  <span style="width:48px"></span>
+</div>
+<button class="round glass" id="recentre" aria-label="Centre the map on Biscuit"><svg class="i"><use href="#i-loc"/></svg></button>
+<div id="callout" class="glass" role="status" hidden></div>
+
+<main id="sheet">
+  <button id="grab" aria-expanded="false" aria-label="Show all updates"></button>
+  <div id="mid">
+    <div class="headrow"><h1 id="title">Biscuit is out walking</h1></div>
+    <p class="s" id="sub"></p>
+    <div id="bar" role="progressbar" aria-label="Walk time" aria-valuemin="0" aria-valuemax="30"><div id="fill"></div></div>
+    <div class="ends t"><span id="from"></span><span id="to"></span></div>
+    <div class="tally" id="tally"></div>
+    <div id="pics"></div>
+    <ol id="log" hidden></ol>
+  </div>
+  <div id="walker">
+    <button class="who" id="who"><span class="face" id="face"></span><span><b>Dana Okafor</b><span class="s">Your walker</span></span></button>
+    <a class="btn icon" href="#" id="call" role="button" aria-label="Call Dana"><svg class="i"><use href="#i-call"/></svg></a>
+    <button class="btn main" id="message"><svg class="i"><use href="#i-msg"/></svg>Message</button>
+  </div>
+</main>
+<dialog id="dlg"></dialog>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+let state=new URLSearchParams(location.search).get("state")||"live"; // live | loading | early | offline | done
+const START=14*60+4, LENGTH=30;
+let minutes={early:2,done:30}[state]??24;
+const clock=m=>{const t=START+Math.round(m),h=Math.floor(t/60)%24;return `${h%12||12}:${String(t%60).padStart(2,"0")} ${h<12?"am":"pm"}`};
+const icon=(n,c="i")=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* route: [x,y] in map units. 393 x 852 screen, the visible part is above the sheet */
+const route=[[62,344],[62,278],[104,278],[104,214],[150,190],[196,150],[262,136],[322,164],[334,226],[298,268],[240,262],[196,300],[150,344],[62,344]];
+const segs=route.slice(1).map((p,i)=>Math.hypot(p[0]-route[i][0],p[1]-route[i][1]));
+const total=segs.reduce((a,b)=>a+b,0);
+function at(f){let d=Math.max(0,Math.min(1,f))*total,i=0;while(i<segs.length-1&&d>segs[i])d-=segs[i++];const a=route[i],b=route[i+1],k=d/segs[i];return{i,p:[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}}
+
+const events=[
+ {m:4,k:"pee",label:"Pee",where:"Juniper Ave"},
+ {m:8,k:"photo",label:"Photo",where:"Linden Park gate",pic:0,note:"Ready for the park"},
+ {m:11,k:"poo",label:"Poo",where:"Linden Park, north path",note:"Normal, picked up"},
+ {m:14,k:"water",label:"Water",where:"Park fountain"},
+ {m:17,k:"photo",label:"Photo",where:"Duck pond",pic:1,note:"Watching the ducks"},
+ {m:19,k:"pee",label:"Pee",where:"Duck pond"},
+ {m:22,k:"photo",label:"Photo",where:"Alder St",pic:2,note:"Found the best stick"}
+];
+const seen=()=>state==="loading"?[]:events.filter(e=>e.m<=minutes);
+
+/* drawn stand-ins for the walker's photos */
+function dog(x,y,s,tongue){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="42" rx="34" ry="24" fill="#d99a52"/><ellipse cx="0" cy="48" rx="17" ry="18" fill="#fbead0"/><circle r="30" fill="#e3a65c"/><path d="M-24-18C-48-22-46 20-32 24-24 14-22 0-18-12zM24-18C48-22 46 20 32 24 24 14 22 0 18-12z" fill="#a8662c"/><ellipse cy="12" rx="17" ry="13" fill="#fbead0"/><circle cx="-11" cy="-4" r="3.5" fill="#2a1a10"/><circle cx="11" cy="-4" r="3.5" fill="#2a1a10"/><ellipse cy="6" rx="6" ry="4.5" fill="#2a1a10"/>${tongue?'<path d="M-6 17q6 16 12 0z" fill="#e5707a"/>':'<path d="M-8 17q8 7 16 0" fill="none" stroke="#2a1a10" stroke-width="2"/>'}<path d="M-20 27q20 12 40 0" fill="none" stroke="#c4501b" stroke-width="6"/></g>`}
+const scenes=[
+ `<rect width="200" height="150" fill="#bfe0ec"/><rect y="88" width="200" height="62" fill="#86b866"/><path d="M28 100V30h9v70zM166 100V30h9v70zM28 42h147v6H28z" fill="#5b4332"/>${dog(100,74,1,true)}`,
+ `<rect width="200" height="150" fill="#cfe6c2"/><ellipse cx="130" cy="78" rx="100" ry="38" fill="#7db9cc"/><g fill="#fff"><ellipse cx="148" cy="70" rx="13" ry="7"/><circle cx="160" cy="62" r="6"/><ellipse cx="178" cy="88" rx="10" ry="5"/></g><path d="M165 62l9 2-9 3z" fill="#e8892b"/>${dog(62,80,.95,false)}`,
+ `<rect width="200" height="150" fill="#e8d9b8"/><path d="M0 110L200 84V150H0z" fill="#b9b4a5"/>${dog(100,66,1.05,false)}<path d="M38 94l126-12" stroke="#6b4423" stroke-width="10" stroke-linecap="round"/><path d="M140 84l14-18" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>`
+];
+const pic=i=>`<svg class="ph" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${["Biscuit at the park gate","Biscuit by the duck pond","Biscuit with a stick"][i]}">${scenes[i]}</svg>`;
+$("#face").innerHTML=`<svg class="face" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e7c9a0"/><path d="M9 44q3-13 15-13t15 13q-6 4-15 4T9 44z" fill="#1f5c46"/><circle cx="24" cy="21" r="10" fill="#8a5a3b"/><path d="M13 20C12 6 36 6 35 20q-5-6-11-6t-11 6z" fill="#241a14"/></svg>`;
+
+/* ---------- map ---------- */
+const map=$("#map");let pan=[0,0],chosen=null,focusPin=null;
+function el(tag,a={},parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e}
+function base(){
+ let h=`<rect x="-500" y="-500" width="1400" height="1900" fill="var(--land)"/>`;
+ let r=7;const rnd=()=>(r=(r*37+17)%101)/101;
+ for(let x=-290;x<700;x+=84)for(let y=-320;y<1000;y+=68){h+=`<rect x="${x}" y="${y}" width="${34+rnd()*26}" height="${22+rnd()*24}" rx="4" fill="var(--block)"/>`}
+ const road=(d,w)=>`<path d="${d}" fill="none" stroke="var(--road)" stroke-width="${w}"/>`;
+ h+=road("M-500 344H900",22)+road("M-500 278H128",14)+road("M62-500V1300",18)+road("M104-500V278",14)+road("M-500 100H900",18)+road("M-500 470H900",18)+road("M362-500V1300",16)+road("M220 344V1300",14)+road("M-500 214H104",12);
+ h+=`<path d="M130 126Q240 92 344 134Q372 220 326 292Q250 300 208 326L140 326Q118 260 122 190Z" fill="var(--park)"/>`;
+ h+=`<ellipse cx="252" cy="208" rx="52" ry="30" fill="var(--water)"/>`;
+ h+=`<path d="M104 214L150 190 196 150 262 136 322 164 334 226 298 268 240 262 196 300 150 344" fill="none" stroke="var(--path)" stroke-width="10" stroke-linejoin="round"/>`;
+ [[150,152],[136,236],[154,272],[178,226],[296,122],[318,262],[166,312],[282,170],[228,120]].forEach(([x,y])=>h+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--tree)"/>`);
+ h+=`<text x="160" y="248">Linden Park</text><text x="252" y="213" text-anchor="middle">Duck pond</text><text x="236" y="361">Alder St</text><text transform="translate(46 248) rotate(-90)">Juniper Ave</text>`;
+ return h}
+const world=el("g",{},map);world.innerHTML=base();const live=el("g",{},world);
+function marker(p,inner,label,attrs={}){const g=el("g",{transform:`translate(${p[0]} ${p[1]}) scale(${1/view.s})`,...attrs},live);g.innerHTML=inner;if(label)g.setAttribute("aria-label",label);return g}
+const pathTo=f=>{const a=at(f);return "M"+[...route.slice(0,a.i+1),a.p].map(p=>p.join(" ")).join("L")};
+function drawMap(){
+ place();
+ live.innerHTML="";
+ const f=state==="loading"?0:minutes/LENGTH;
+ if(state!=="done")el("path",{d:"M"+[at(f).p,...route.slice(at(f).i+1)].map(p=>p.join(" ")).join("L"),fill:"none",stroke:"var(--mapink)","stroke-width":3,"stroke-dasharray":"2 8","stroke-linecap":"round"},live);
+ el("path",{d:pathTo(f),fill:"none",stroke:"var(--bg)","stroke-width":10,"stroke-linecap":"round","stroke-linejoin":"round"},live);
+ el("path",{d:pathTo(f),fill:"none",stroke:"var(--route)","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"},live);
+ marker([62,344],`<rect x="-14" y="-14" width="28" height="28" rx="8" fill="var(--ink)"/><path d="M-8 0L0-7l8 7M-5-1v8H5v-8" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linejoin="round"/><text y="30" text-anchor="middle">Home</text>`);
+ seen().filter(e=>view.s>=.85||e.k!=="photo").forEach(e=>{
+  const g=marker(at(e.m/LENGTH).p,`<circle r="24" fill="transparent"/><circle r="${chosen===e.k?18:13}" fill="var(--bg)" stroke="var(--brand)" stroke-width="2"/><svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"><use href="#i-${e.k==="photo"?"cam":e.k}"/></svg>`,`${e.label}, ${clock(e.m)}, ${e.where}`,{class:"pin"+(chosen&&chosen!==e.k?" dim":""),role:"button",tabindex:0});
+  g.onclick=()=>e.k==="photo"?photo(e.pic):callout(e);
+  g.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();g.onclick()}};
+ });
+ if(state!=="loading"){const p=at(f).p;
+  marker(p,`<circle r="26" fill="var(--route)" opacity="${state==="offline"?0:.2}"/><circle r="18" fill="#fff" stroke="${state==="offline"?"var(--line)":"var(--route)"}" stroke-width="3"/><g transform="translate(0 0) scale(.34)">${dog(0,0,1,true).replace(/<ellipse cx="0" cy="4[28]"[^>]*\/>/g,"")}</g>`,"Biscuit is here",{style:"pointer-events:none"});}
+}
+/* shift the drawing so the whole route sits between the top bar and the sheet */
+let view={s:1,x:0,y:0};
+function place(){
+ const wide=innerHeight<=500, sheet=$("#sheet").getBoundingClientRect();
+ const w=wide?sheet.left:innerWidth, bottom=wide?innerHeight:Math.min(sheet.top,innerHeight-base_h)||innerHeight*.5;
+ const top=wide?70:112, h=Math.max(80,bottom-top-8);
+ const s=Math.max(.6,Math.min(1.25,(w-24)/328,h/260));
+ view={s,x:w/2-198*s,y:top+h/2-240*s};
+ world.setAttribute("transform",`translate(${view.x+pan[0]} ${view.y+pan[1]}) scale(${s})`);
+}
+let base_h=0,drag=null;
+map.addEventListener("pointerdown",e=>{if(!e.target.closest(".pin")){drag=[e.clientX-pan[0],e.clientY-pan[1]];map.setPointerCapture(e.pointerId);$("#callout").hidden=true}});
+map.addEventListener("pointermove",e=>{if(drag){pan=[Math.max(-200,Math.min(200,e.clientX-drag[0])),Math.max(-200,Math.min(200,e.clientY-drag[1]))];place()}});
+map.addEventListener("pointerup",()=>drag=null);map.addEventListener("pointercancel",()=>drag=null);
+$("#recentre").onclick=()=>{pan=[0,0];chosen=null;$("#callout").hidden=true;render()};
+let coTimer;
+function callout(e){const c=$("#callout");c.innerHTML=`<b>${e.label} · ${clock(e.m)}</b><br>${e.where}${e.note?" · "+e.note:""}`;c.hidden=false;clearTimeout(coTimer);coTimer=setTimeout(()=>c.hidden=true,6000)}
+
+/* ---------- sheet ---------- */
+function render(){
+ const left=LENGTH-Math.floor(minutes), miles=(minutes*.037).toFixed(1), st=$("#status");
+ $("#title").textContent={loading:"Finding Biscuit…",early:"Biscuit just set off",done:"Biscuit is home"}[state]||"Biscuit is out walking";
+ $("#sub").textContent=state==="loading"?"Getting the latest from Dana":state==="done"?`Walked ${LENGTH} min · ${miles} mi · back at ${clock(LENGTH)}`:state==="offline"?`Last seen ${clock(minutes)} · ${miles} mi so far`:`${Math.floor(minutes)} min · ${miles} mi · home about ${clock(LENGTH)}`;
+ st.classList.toggle("off",state==="offline"||state==="loading");
+ $("#stext").textContent={loading:"Connecting",offline:"No signal from Dana's phone",done:"Walk finished"}[state]||"Live · GPS on";
+ $("#fill").style.width=(state==="loading"?0:minutes/LENGTH*100)+"%";
+ $("#bar").setAttribute("aria-valuenow",Math.floor(minutes));
+ $("#from").textContent="Started "+clock(0);
+ $("#to").textContent=state==="done"?"30 of 30 min":state==="loading"?`${LENGTH} min walk`:`${left} min left of ${LENGTH}`;
+ const ev=state==="loading"?[]:seen();
+ $("#tally").innerHTML=[["pee","Pee"],["poo","Poo"],["water","Water"]].map(([k,n])=>{const list=ev.filter(e=>e.k===k),last=list.at(-1);
+  return `<button data-k="${k}" aria-pressed="${chosen===k}">${icon(k)}<span><b>${n} ${state==="loading"?"–":list.length}</b><span class="t">${state==="loading"?"Loading":last?clock(last.m):"Not yet"}</span></span></button>`}).join("");
+ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,list=seen().filter(e=>e.k===k);if(!list.length){callout0(`No ${k} yet on this walk`);return}chosen=chosen===k?null:k;pan=[0,0];chosen?callout(list.at(-1)):$("#callout").hidden=true;render();document.querySelector(`[data-k=${k}]`).focus()});
+ const ph=ev.filter(e=>e.k==="photo");
+ $("#pics").innerHTML=ph.length?`<div class="photos">${[...ph].reverse().map(e=>`<button data-p="${e.pic}" aria-label="Open photo from ${clock(e.m)}">${pic(e.pic)}<em>${clock(e.m).slice(0,-3)}</em></button>`).join("")}${"<span style='flex:0 0 calc((100% - 56px - 24px)/3)'></span>".repeat(3-ph.length)}<button class="all" id="all" aria-label="${open_?"Hide":"Show"} all updates">${icon("list")}<span>${open_?"Less":"All"}</span></button></div>`
+  :`<div class="empty">${icon("cam")}<p class="s">${state==="loading"?"Loading photos…":"No photos yet. Dana's pictures show up here."}</p></div>`;
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>photo(+b.dataset.p));
+ $("#all")&&($("#all").onclick=()=>toggle());
+ const rows=[...ev].reverse().map(e=>({m:e.m,k:e.k==="photo"?"cam":e.k,t:e.label,d:e.where+(e.note?" · "+e.note:""),e}));
+ if(state!=="loading")rows.push({m:0,k:"flag",t:"Picked up from home",d:"Dana started the walk"});
+ if(state==="done")rows.unshift({m:LENGTH,k:"flag",t:"Dropped off at home",d:"Dana ended the walk"});
+ $("#log").innerHTML=`<li class="loghead"><h2>Walk updates</h2><button class="btn" id="less">Close</button></li>`+rows.map((r,i)=>`<li><button data-r="${i}"><time class="s">${clock(r.m)}</time>${icon(r.k)}<span><b>${r.t}</b><br><span class="s">${r.d}</span></span></button></li>`).join("");
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const e=rows[b.dataset.r].e;if(!e)return;if(e.k==="photo")return photo(e.pic);toggle(false);chosen=e.k;pan=[0,0];callout(e);render()});
+ $("#less").onclick=()=>{toggle(false);$("#grab").focus()};
+ $("#log").hidden=!open_;
+ measure();drawMap();
+}
+function callout0(t){const c=$("#callout");c.textContent=t;c.hidden=false;clearTimeout(coTimer);coTimer=setTimeout(()=>c.hidden=true,4000)}
+let open_=false;
+function toggle(v=!open_){open_=v;$("#grab").setAttribute("aria-expanded",v);$("#grab").setAttribute("aria-label",v?"Hide the update log":"Show all updates");$("#sheet").style.height=v?"calc(100% - 112px)":"";$("#mid").style.flexGrow=v?1:0;$("#callout").hidden=true;$("#recentre").hidden=v;render();if(!v)$("#mid").scrollTop=0;else $("#mid").scrollTop=$("#log").offsetTop-$("#mid").offsetTop-8}
+function measure(){const h=$("#sheet").offsetHeight;if(!open_){base_h=h;document.documentElement.style.setProperty("--sheet",h+"px")}}
+$("#grab").onclick=()=>toggle();
+let y0=null;$("#grab").addEventListener("pointerdown",e=>y0=e.clientY);
+$("#grab").addEventListener("pointerup",e=>{if(y0!==null&&Math.abs(e.clientY-y0)>30){toggle(e.clientY<y0);const stop=c=>{c.stopPropagation();c.preventDefault()};$("#grab").addEventListener("click",stop,{capture:true,once:true})}y0=null});
+
+/* ---------- dialogs ---------- */
+const dlg=$("#dlg");
+function sheetDialog(title,body){dlg.innerHTML=`<div class="dh"><h2 id="dt">${title}</h2><button class="round" aria-label="Close" data-close>${icon("x")}</button></div>${body}`;dlg.setAttribute("aria-labelledby","dt");dlg.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>dlg.close());dlg.open||dlg.showModal()}
+dlg.addEventListener("click",e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()});
+function photo(i){const ph=seen().filter(e=>e.k==="photo"),n=ph.findIndex(e=>e.pic===i),e=ph[n];
+ sheetDialog(`${clock(e.m)} · ${e.where}`,`<div id="big">${pic(i)}</div><p style="margin-top:8px">${e.note}</p><div class="nav"><button class="btn" id="prev" ${n?"":"disabled"}>Earlier</button><button class="btn" id="next" ${n<ph.length-1?"":"disabled"}>Later</button></div>`);
+ $("#prev").onclick=()=>photo(ph[n-1].pic);$("#next").onclick=()=>photo(ph[n+1].pic)}
+const sent=[];
+function messages(){
+ sheetDialog("Message Dana",`<div id="thread" aria-live="polite"><p class="msg">Got Biscuit, we're heading to the park!<small>Dana · ${clock(1)}</small></p>${sent.map(m=>`<p class="msg me">${esc(m.t)}<small>${m.s}</small></p>`).join("")}</div><div class="quick">${["How is Biscuit doing?","More photos, please","I'm home early"].map(q=>`<button>${q}</button>`).join("")}</div><form><input id="in" aria-label="Message to Dana" placeholder="Write to Dana" autocomplete="off" maxlength="500"><button class="btn main">Send</button></form>`);
+ dlg.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>send(b.textContent));
+ dlg.querySelector("form").onsubmit=e=>{e.preventDefault();const t=$("#in").value.trim();t?send(t):$("#in").focus()};
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function send(t){const typed=$("#in").value,draft=typed.trim()===t?"":typed;sent.push({t,s:state==="offline"?"Waiting for Dana's signal":"Sent"});messages();$("#in").value=draft;dlg.scrollTop=dlg.scrollHeight}
+$("#message").onclick=messages;
+$("#call").onclick=e=>{e.preventDefault();sheetDialog("Call Dana?",`<p class="s">Dana may have their hands full with the leash. For anything that can wait, send a message.</p><div class="stack"><a class="btn main" href="tel:+15555550142">${icon("call")}Call (555) 555-0142</a><button class="btn" data-close>Not now</button></div>`);dlg.querySelectorAll(".stack [data-close]").forEach(b=>b.onclick=()=>dlg.close())};
+$("#who").onclick=()=>sheetDialog("Dana Okafor",`<p>Your Lead &amp; Wag walker. Walking Biscuit today, ${clock(0)} to ${clock(LENGTH)}.</p><p class="s" style="margin-top:8px">Biscuit's notes for Dana: pulls toward the ducks. Water at the park fountain.</p><div class="stack"><button class="btn main" id="m2">${icon("msg")}Message Dana</button></div>`)||($("#m2").onclick=messages);
+$("#back").onclick=()=>sheetDialog(state==="done"?"Biscuit is home":"Biscuit is still out",`<p class="s">${state==="done"?"This walk is finished.":"The walk carries on while you're away."}</p><div class="stack"><button class="btn main" data-close>Stay with Biscuit</button></div>`);
+
+addEventListener("resize",()=>{render();render()});
+render();
+function refresh(){
+ const f=document.activeElement,d=f&&f.dataset||{};
+ const sel=d.k?`[data-k="${d.k}"]`:d.p?`[data-p="${d.p}"]`:d.r?`[data-r="${d.r}"]`:f&&(f.id==="all"||f.id==="less")?"#"+f.id:f&&f.matches(".pin")?`.pin[aria-label="${f.getAttribute("aria-label")}"]`:null;
+ const note=$("#callout").hidden;render();$("#callout").hidden=note;
+ sel&&$(sel)?.focus({preventScroll:true});
+}
+if(state==="live"){const began=Date.now(),m0=minutes;let ticks=0;
+ const timer=setInterval(()=>{const before=Math.floor(minutes);minutes=Math.min(LENGTH,m0+(Date.now()-began)/60000);
+  if(minutes>=LENGTH){state="done";clearInterval(timer);refresh()}else if(Math.floor(minutes)!==before)refresh();else if(++ticks%5===0&&!document.activeElement.matches(".pin"))drawMap()},1000);}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&open_&&!dlg.open){toggle(false);$("#grab").focus()}});
+</script>
+</body>
+</html>
